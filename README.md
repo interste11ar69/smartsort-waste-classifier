@@ -1,7 +1,7 @@
 # ♻️ SmartSort: AI-Powered Waste Classification
 **Deep Learning Solution for Sustainable Waste Management (UN SDG 12)**
 
-[![Hugging Face Space](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-yellow)](YOUR_HUGGING_FACE_LINK_HERE)
+[![Hugging Face Space](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-yellow)](https://huggingface.co/spaces/ntrst11r/smartsort-waste-classifier)
 
 ## 📝 Overview
 Incorrect waste sorting is a primary cause of recycling contamination. **SmartSort** is an AI-powered tool developed to automate urban waste classification using Computer Vision. Following the **CRISP-DM methodology**, we trained a Convolutional Neural Network (CNN) to identify waste categories with high precision, helping users contribute to **UN Sustainable Development Goal 12: Responsible Consumption and Production.**
@@ -42,16 +42,8 @@ The model achieved a **final validation accuracy of 91.31%** and a **Macro F1-Sc
 6. **Deployment:** Conversion to TFLite and Flask-based web hosting.
 
 ## 📸 Screenshots
-*(Drag and drop your screenshot here)*
+<img width="1346" height="631" alt="image" src="https://github.com/user-attachments/assets/7a3af96c-a369-4bc0-bdf6-d2c756e71eab" />
 
-## 🛠️ Installation & Local Setup
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/interste11ar69/smartsort-waste-classifier.git
-
-## 📸 Screenshots
-*(Drag and drop your screenshot here)*
 
 ## 🛠️ Installation & Local Setup
 
