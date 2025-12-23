@@ -50,6 +50,7 @@ The model achieved a **final validation accuracy of 91.31%** and a **Macro F1-Sc
 
 
 ## 🛠️ Installation & Local Setup
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/interste11ar69/smartsort-waste-classifier.git
@@ -66,4 +67,3 @@ Developed by students from the University of Southeastern Philippines (USeP):
 John Benedict P. Supnet
 Jaylord Jan A. Boladola
 Marc Alvienth T. Hernandez
-This project was completed as part of the CS3110 (Modeling and Simulation) course at USeP.
