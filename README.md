@@ -1,8 +1,3 @@
-Here is the **fixed, copy-paste ready** version. I have fixed the spacing so it won't mash together again.
-
-Just delete everything in your README file and paste this:
-
-```markdown
 # ♻️ SmartSort: AI-Powered Waste Classification
 **Deep Learning Solution for Sustainable Waste Management (UN SDG 12)**
 
@@ -45,6 +40,15 @@ The model achieved a **final validation accuracy of 91.31%** and a **Macro F1-Sc
 4. **Modeling:** Two-phase training (Head Training + Fine-Tuning) using **EfficientNetB1**.
 5. **Evaluation:** Detailed analysis using Confusion Matrices and Reliability Diagrams.
 6. **Deployment:** Conversion to TFLite and Flask-based web hosting.
+
+## 📸 Screenshots
+*(Drag and drop your screenshot here)*
+
+## 🛠️ Installation & Local Setup
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/interste11ar69/smartsort-waste-classifier.git
 
 ## 📸 Screenshots
 *(Drag and drop your screenshot here)*
