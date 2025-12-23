@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSort - AI Waste Classifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SmartSort: AI Waste Classifier</h1>
+            <p class="subtitle">Harnessing AI to promote responsible waste management and sustainability.</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-link active" onclick="openTab(event, 'classifier')">Classifier</button>
+            <button class="tab-link" onclick="openTab(event, 'about')">About the Project</button>
+            <button class="tab-link" onclick="openTab(event, 'guide')">Waste Guide</button>
+        </div>
+
+        <!-- Classifier Tab -->
+        <div id="classifier" class="tab-content active">
+            <h2>Upload an Image</h2>
+            <p>Select an image to classify automatically.</p>
+            
+            <!-- Upload Area -->
+            <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                <input type="file" name="image" id="file-input" accept="image/*">
+                <div id="file-label">
+                    <span class="upload-icon">📤</span>
+                    <span id="file-name">Choose a file...</span>
+                </div>
+            </div>
+
+            <!-- Loading Indicator & Cancel Button -->
+            <div id="loading-section" class="hidden">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <p>Analyzing Image...</p>
+                    <button id="cancel-btn" title="Cancel Classification">✖</button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-box" class="result-card error-box hidden">
+                <h3>Error</h3>
+                <p id="error-message"></p>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-section" class="result-card hidden">
+                <h3>Classification Result</h3>
+                <div class="result-content">
+                    <img id="result-image" src="" alt="Uploaded Waste Image" class="uploaded-image">
+                    <div class="prediction-details">
+                        <p>Predicted Category:</p>
+                        <span id="result-label" class="prediction-label"></span>
+                        <p class="confidence-score">Confidence: <strong id="result-confidence"></strong>%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about" class="tab-content">
+            <h2>About SmartSort</h2>
+            <p>SmartSort is an AI-powered tool designed to help users correctly identify and sort waste. Improper waste disposal leads to recycling contamination and undermines sustainability efforts.</p>
+        </div>
+
+        <!-- Waste Guide Tab -->
+        <div id="guide" class="tab-content">
+            <h2>Waste Category Guide</h2>
+            <div class="guide-grid">
+                <div class="guide-card"><h4>🌿 Organic</h4><p>Biodegradable materials, food scraps.</p></div>
+                <div class="guide-card"><h4>♻️ Recyclable</h4><p>Paper, cardboard, clean glass/plastic.</p></div>
+                <div class="guide-card"><h4>🗑️ Non-Recyclable</h4><p>Wrappers, styrofoam, mixed materials.</p></div>
+                <div class="guide-card"><h4>☣️ Hazardous</h4><p>Batteries, electronics, chemicals.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Logic
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // --- CLASSIFICATION LOGIC ---
+        const fileInput = document.getElementById('file-input');
+        const fileNameSpan = document.getElementById('file-name');
+        const loadingSection = document.getElementById('loading-section');
+        const resultSection = document.getElementById('result-section');
+        const errorBox = document.getElementById('error-box');
+        const cancelBtn = document.getElementById('cancel-btn');
+        
+        let abortController = null; // Controller to cancel requests
+
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                fileNameSpan.textContent = file.name;
+                
+                // Start classification immediately
+                classifyImage(file);
+            }
+        });
+
+        cancelBtn.addEventListener('click', function() {
+            if (abortController) {
+                abortController.abort(); // Cancel the fetch request
+                abortController = null;
+            }
+            resetUI();
+            fileNameSpan.textContent = "Cancelled. Choose a file...";
+            fileInput.value = ""; // Clear input
+        });
+
+        async function classifyImage(file) {
+            // 1. Reset UI
+            errorBox.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            loadingSection.classList.remove('hidden');
+
+            // 2. Prepare Data
+            const formData = new FormData();
+            formData.append('image', file);
+
+            // 3. Setup Abort Controller
+            abortController = new AbortController();
+
+            try {
+                // 4. Send Request
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData,
+                    signal: abortController.signal // Link signal for cancellation
+                });
+
+                if (!response.ok) throw new Error("Server error or cancel");
+
+                const data = await response.json();
+
+                if (data.error) {
+                    showError(data.error);
+                } else {
+                    showResult(data);
+                }
+
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    console.log('Upload cancelled');
+                } else {
+                    showError("An error occurred during classification.");
+                    console.error(err);
+                }
+            } finally {
+                loadingSection.classList.add('hidden');
+                abortController = null;
+            }
+        }
+
+        function showResult(data) {
+            document.getElementById('result-image').src = "data:image/jpeg;base64," + data.image_data;
+            document.getElementById('result-label').textContent = data.prediction;
+            document.getElementById('result-confidence').textContent = data.confidence;
+            
+            resultSection.classList.remove('hidden');
+            
+            // Auto Scroll
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showError(msg) {
+            document.getElementById('error-message').textContent = msg;
+            errorBox.classList.remove('hidden');
+        }
+
+        function resetUI() {
+            loadingSection.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            errorBox.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
