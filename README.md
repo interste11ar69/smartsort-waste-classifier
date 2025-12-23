@@ -7,7 +7,7 @@
 Incorrect waste sorting is a primary cause of recycling contamination. **SmartSort** is an AI-powered tool developed to automate urban waste classification using Computer Vision. Following the **CRISP-DM methodology**, we trained a Convolutional Neural Network (CNN) to identify waste categories with high precision, helping users contribute to **UN Sustainable Development Goal 12: Responsible Consumption and Production.**
 
 ## 🚀 Live Demo
-Experience the model in action here: **[Live Demo on Hugging Face Spaces](YOUR_HUGGING_FACE_LINK_HERE)**
+Experience the model in action here: **[Live Demo on Hugging Face Spaces](https://huggingface.co/spaces/ntrst11r/smartsort-waste-classifier)**
 
 ## ✨ Key Features
 - **4-Class Classification:** Categorizes waste into Organic, Recyclable, Non-Recyclable (Trash), and Hazardous.
