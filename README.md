@@ -62,6 +62,7 @@ Run the Flask app:
 code
 Bash
 python app.py
+
 👥 The Team
 Developed by students from the University of Southeastern Philippines (USeP):
 John Benedict P. Supnet
